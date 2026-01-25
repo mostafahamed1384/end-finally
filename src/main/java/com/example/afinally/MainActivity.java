@@ -1,6 +1,5 @@
 package com.example.afinally;
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -56,19 +55,6 @@ public class MainActivity extends AppCompatActivity {
 
     ConnectivityManager connectivityManager;
 
-    private BroadcastReceiver networkReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            boolean connected = isConnected(context);
-            if (connected) {
-                txtInternetStatus.setText("اینترنت متصل است");
-                txtInternetStatus.setBackgroundColor(0xFF4CAF50);
-            } else {
-                txtInternetStatus.setText("اینترنت قطع شد");
-                txtInternetStatus.setBackgroundColor(0xFFF44336);
-            }
-        }
-    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,7 +77,7 @@ public class MainActivity extends AppCompatActivity {
                 new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, historyNames);
         listHistory.setAdapter(historyAdapter);
 
-        setupInternetStatus(); // 👈 باقی می‌ماند
+        setupInternetStatus(); 
 
         btnSearch.setOnClickListener(v -> {
             String country = edtCountry.getText().toString().trim();
@@ -122,7 +108,7 @@ public class MainActivity extends AppCompatActivity {
         registerReceiver(networkReceiver, filter);
     }
 
-    // 🔹 لغو ثبت برای جلوگیری از کرش
+    
     @Override
     protected void onStop() {
         super.onStop();
@@ -157,20 +143,6 @@ public class MainActivity extends AppCompatActivity {
                 });
     }
 
-
-    private boolean isConnected(Context context) {
-        ConnectivityManager cm =
-                (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-
-        if (cm == null) return false;
-
-        Network network = cm.getActiveNetwork();
-        if (network == null) return false;
-
-        NetworkCapabilities caps = cm.getNetworkCapabilities(network);
-        return caps != null &&
-                caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
-    }
 
 
     private void getCountryInfo(String countryName) {
